@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#006d3b">
+  <meta name="description" content="BonsaiViu は、盆栽コレクションのための Android 日誌です。お手入れを記録し、リマインダーを設定して、バックアップでデータを守りましょう。">
+  <title>BonsaiViu | 盆栽コレクションの日誌</title>
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-leaf" viewBox="0 0 24 24">
+      <path d="M20 4c-9 0-15 3-15 10a5 5 0 0 0 5 5c7 0 10-6 10-15Z"></path>
+      <path d="M4 20c3-4 6-7 11-10"></path>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12 4 4L19 6"></path>
+    </symbol>
+    <symbol id="icon-tree" viewBox="0 0 24 24">
+      <path d="M12 20v-7m0 4-3-3m3 1 3-3"></path>
+      <path d="M7.5 14a3.5 3.5 0 0 1-.6-6.95A5.2 5.2 0 0 1 17 7a3.5 3.5 0 0 1-.5 7"></path>
+      <path d="M8 20h8"></path>
+    </symbol>
+    <symbol id="icon-pot" viewBox="0 0 24 24">
+      <path d="M4 9h16v3H4zM6 12l1.2 6.2A2 2 0 0 0 9.2 20h5.6a2 2 0 0 0 2-1.8L18 12"></path>
+      <path d="M12 9V4m0 2c-1.5 0-3-.8-3.5-2.5M12 7c1.5 0 3-.8 3.5-2.5"></path>
+    </symbol>
+    <symbol id="icon-photo" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+      <circle cx="8" cy="10" r="1.5"></circle>
+      <path d="m4 17 5-4 3 2 3-3 5 5"></path>
+    </symbol>
+    <symbol id="icon-care" viewBox="0 0 24 24">
+      <path d="M12 3c-2.5 3.5-6 7.3-6 11a6 6 0 0 0 12 0c0-3.7-3.5-7.5-6-11Z"></path>
+      <path d="M9 15a3 3 0 0 0 3 3"></path>
+    </symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24">
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-2 7-2 9h16c0-2-2-2-2-9ZM10 20h4"></path>
+    </symbol>
+    <symbol id="icon-notes" viewBox="0 0 24 24">
+      <rect x="5" y="3" width="14" height="18" rx="2"></rect>
+      <path d="M9 8h6M9 12h6M9 16h4"></path>
+    </symbol>
+    <symbol id="icon-backup" viewBox="0 0 24 24">
+      <path d="M4 5h16v14H4zM8 5v5h8V5M8 19v-5h8v5"></path>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14m-6-6 6 6-6 6"></path>
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M20.5 8.5c0 4-4.1 7-8.5 10.5C7.6 15.5 3.5 12.5 3.5 8.5a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"></path>
+    </symbol>
+    <symbol id="icon-language" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M3.5 12h17M12 3c3 3 4 6 4 9s-1 6-4 9M12 3c-3 3-4 6-4 9s1 6 4 9"></path>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="BonsaiViu ホーム">
+        <svg class="brand-mark" viewBox="0 0 108 108" aria-hidden="true">
+          <rect width="108" height="108" rx="34" fill="#d3eed6"></rect>
+          <path d="M52 30c8 10-6 20-10 30-2 6-2 12 2 16h20c4-4 2-10-2-16-4-10 0-20-6-30Z" fill="#755536"></path>
+          <g fill="#4a8a50">
+            <path d="M34 34c0-10 8-14 16-12 2-6 10-8 16-4 8-2 14 4 14 12 4 2 4 10-2 12H38c-6-2-6-6-4-8Z"></path>
+            <circle cx="44" cy="22" r="7"></circle>
+            <circle cx="57" cy="17" r="8"></circle>
+            <circle cx="70" cy="22" r="7"></circle>
+            <path d="M18 50c0-6 6-8 10-6 2-4 8-4 10 0 4 0 6 4 4 8H20c-2 0-2-2-2-2Zm48 0c0-6 6-8 10-6 2-4 8-4 10 0 4 0 6 4 4 8H68c-2 0-2-2-2-2Z"></path>
+            <circle cx="26" cy="46" r="5"></circle>
+            <circle cx="35" cy="46" r="5"></circle>
+            <circle cx="74" cy="46" r="5"></circle>
+            <circle cx="83" cy="46" r="5"></circle>
+          </g>
+          <path d="M24 76h60l-2 4H26Zm4 4h52l-4 10H32Zm8 10h8v3h-8Zm28 0h8v3h-8Z" fill="#397546"></path>
+        </svg>
+        <span>BonsaiViu</span>
+      </a>
+      <nav class="main-nav" aria-label="メインナビゲーション">
+        <a href="#features">機能</a>
+        <a href="#get-started">はじめに</a>
+        <a href="#backups">バックアップ</a>
+        <a href="#faq">よくある質問</a>
+        <a class="nav-support" href="#support">支援する</a>
+      </nav>
+      <details class="language-switch">
+        <summary aria-label="言語：日本語">
+          <svg class="icon" aria-hidden="true"><use href="#icon-language"></use></svg>
+          <span aria-hidden="true">JA</span>
+        </summary>
+        <nav aria-label="言語">
+          <ul>
+            <li><a href="../index.html" hreflang="en" lang="en">English</a></li>
+            <li><a href="../fr/index.html" hreflang="fr" lang="fr">Français</a></li>
+            <li><a href="../zh/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+            <li><a href="../ja/index.html" hreflang="ja" lang="ja" aria-current="page">日本語</a></li>
+            <li><a href="../es/index.html" hreflang="es" lang="es">Español</a></li>
+            <li><a href="../ca/index.html" hreflang="ca" lang="ca">Català</a></li>
+            <li><a href="../it/index.html" hreflang="it" lang="it">Italiano</a></li>
+          </ul>
+        </nav>
+      </details>
+      <a class="button header-support" href="#support">支援する</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="shell">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">あなたの樹木のための小さな日誌</p>
+            <h1>樹木を育て、その<span>物語を残す。</span></h1>
+            <p>BonsaiViu は、盆栽と鉢を整理し、お手入れを記録して、季節ごとの変化を見守るための Android アプリです。</p>
+            <div class="button-row">
+              <a class="button button-primary" href="https://play.google.com/store/apps/details?id=com.bonsaiviu">
+                Google Play で入手
+                <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+              </a>
+              <a class="button button-outline" href="#backups">バックアップガイドを見る</a>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 520 470">
+              <defs>
+                <linearGradient id="foliage" x1="0" x2="0.8" y1="0" y2="1">
+                  <stop offset="0" stop-color="#83b973"></stop>
+                  <stop offset="1" stop-color="#3d7c4c"></stop>
+                </linearGradient>
+                <linearGradient id="trunk" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#a38155"></stop>
+                  <stop offset="1" stop-color="#654b31"></stop>
+                </linearGradient>
+              </defs>
+              <circle cx="260" cy="205" r="162" fill="#cee4c3"></circle>
+              <circle cx="385" cy="90" r="20" fill="#f3e7ae"></circle>
+              <path d="M75 132c18 3 28 13 31 30-17-2-27-12-31-30Zm363 103c-18 3-28 13-31 30 17-2 27-12 31-30Z" fill="#a9d1a2"></path>
+              <ellipse cx="260" cy="391" rx="150" ry="15" fill="#b9d1ae"></ellipse>
+              <path d="M227 344c9-22 34-33 42-58 8-24-9-33-14-55-6-24 13-39 16-58l27 2c-6 23-22 37-15 57 7 19 21 29 16 53-4 25-27 41-31 59Z" fill="url(#trunk)"></path>
+              <path d="M270 252c-28 7-42-10-55-25-10-12-21-13-34-12m108 41c31-5 44-23 53-42 6-12 15-17 28-19M271 205c-20-4-32-14-38-30" fill="none" stroke="#755536" stroke-linecap="round" stroke-width="13"></path>
+              <g fill="url(#foliage)">
+                <path d="M137 177c-1-19 13-32 31-32 5-24 26-38 49-33 10-25 43-34 65-19 19-9 43 2 49 23 23-2 39 15 37 34 21 4 30 18 27 33-3 16-20 25-39 24H174c-23 0-37-11-37-30Z"></path>
+                <path d="M69 238c0-15 11-25 25-26 5-17 20-26 36-22 9-15 29-19 44-10 15-5 31 5 34 19 18-1 29 11 28 25 13 4 19 14 16 24-3 12-15 18-29 18H102c-20 0-33-10-33-28Z"></path>
+                <path d="M314 230c0-14 11-24 25-24 5-17 19-26 35-23 9-15 29-18 43-9 15-4 29 5 33 19 17-1 28 10 27 24 13 4 18 14 15 24-3 11-14 17-29 17H347c-20 0-33-10-33-28Z"></path>
+              </g>
+              <path d="M164 167c8-11 20-16 33-15m154 69c7-8 17-11 27-10M91 232c6-7 14-10 23-9" fill="none" stroke="#b3d89e" stroke-linecap="round" stroke-width="5" opacity=".55"></path>
+              <path d="M145 337h230l-13 47c-2 9-10 15-19 15H177c-9 0-17-6-19-15Z" fill="#5c8c59"></path>
+              <path d="M139 327h242a7 7 0 0 1 7 7v5H132v-5a7 7 0 0 1 7-7Z" fill="#80ae6e"></path>
+              <path d="M178 399h28l-3 9h-22Zm136 0h28l-3 9h-22Z" fill="#49744d"></path>
+            </svg>
+            <div class="hero-art-label">
+              <div class="icon-box">
+                <svg class="icon"><use href="#icon-leaf"></use></svg>
+              </div>
+              <div>
+                <strong>細部まで大切に</strong>
+                <span>コレクション、お手入れ、思い出をひとつに。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="facts" aria-label="基本情報">
+          <span class="fact"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Android 10 以降</span>
+          <span class="fact"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>7 言語に対応</span>
+          <span class="fact"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>アカウント不要</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">どの季節にも寄り添う</p>
+          <h2>コレクションに必要なものを、ひとつの場所に。</h2>
+          <p>最初の写真から長年のお手入れまで、樹木それぞれの個性を記録しましょう。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-tree"></use></svg></div>
+            <h3>樹木ごとにプロフィールを</h3>
+            <p>樹種、樹形、樹齢、寸法、入手元、購入情報、メモを記録できます。コレクションを検索し、アーカイブした樹木も記録に残せます。</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-pot"></use></svg></div>
+            <h3>鉢にも居場所を</h3>
+            <p>鉢を素材、形、色、寸法で整理できます。使用可能な鉢を盆栽に関連付け、空いている鉢を簡単に探せます。</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-photo"></use></svg></div>
+            <h3>変化を見守る</h3>
+            <p>カメラ、端末、またはアプリに保存済みの写真から画像を追加できます。撮影方向、日付、メモを整理し、プロフィール写真を選んでギャラリーを楽しめます。</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-care"></use></svg></div>
+            <h3>お手入れの履歴を残す</h3>
+            <p>水やり、剪定、植え替え、施肥、針金かけ、処置などを、1 本、選択した樹木、またはコレクション全体に記録できます。</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-bell"></use></svg></div>
+            <h3>大切なことを忘れずに</h3>
+            <p>1 回限りのリマインダーや、日・週・月単位で繰り返すリマインダーを作成できます。ホーム画面で今日と今後 7 日間の予定を確認できます。</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-notes"></use></svg></div>
+            <h3>成長を見届ける</h3>
+            <p>日付付きの分析シートに寸法、健康状態、根、観察内容、目標を記録できます。年に一度のリマインダーが継続的な記録を助けます。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section start-section" id="get-started">
+      <div class="shell start-layout">
+        <div class="start-intro">
+          <p class="eyebrow">はじめに</p>
+          <h2>あなたの盆栽の居場所へようこそ。</h2>
+          <p>まず 1 本から始めて、好きなだけ情報を追加しましょう。コレクションは端末に保存され、アカウントの作成は不要です。</p>
+          <div class="language-note">
+            <strong>選べる 7 つの言語。</strong>
+            英語、フランス語、カタルーニャ語、スペイン語、イタリア語、日本語、中国語に対応。後から<strong>設定 → 言語</strong>で変更できます。
+          </div>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-number">1</span>
+            <div>
+              <h3>アプリをインストールし、言語を選ぶ</h3>
+              <p>Android 10 以降の端末に<a href="https://play.google.com/store/apps/details?id=com.bonsaiviu">Google Play から BonsaiViu をインストール</a>します。初回起動時に言語を選んでください。</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number">2</span>
+            <div>
+              <h3>盆栽や鉢を追加する</h3>
+              <p><strong>ホーム</strong>で<strong>＋</strong>をタップし、<strong>盆栽</strong>または<strong>鉢</strong>を選びます。残したい情報と写真を追加して保存します。使用可能な鉢を樹木に関連付けることもできます。</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number">3</span>
+            <div>
+              <h3>お手入れを記録し、リマインダーを設定する</h3>
+              <p><strong>手入れ</strong>で記録を追加し、必要に応じてリマインダーを作成します。リマインダーは<strong>その他 → リマインダー</strong>で管理できます。アプリ内で通知を有効にし、Android から求められた場合は通知を許可してください。</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number">4</span>
+            <div>
+              <h3>成長を記録し、データを守る</h3>
+              <p><strong>その他 → ギャラリー</strong>と<strong>その他 → 分析シート</strong>を見てみましょう。その後、別の端末でもコレクションを復元できるように<a href="#backups">バックアップを設定</a>します。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="backups">
+      <div class="shell">
+        <div class="backup-intro">
+          <div class="section-heading">
+            <p class="eyebrow">データも大切に</p>
+            <h2>小さなバックアップが大きな安心に。</h2>
+            <p>コレクションは端末に保存されています。機種変更、アプリのアンインストール、大きな変更を行う前に、別の場所にコピーを保管してください。</p>
+          </div>
+          <div class="backup-badge"><svg class="icon" aria-hidden="true"><use href="#icon-backup"></use></svg>完全バックアップには写真も含まれます</div>
+        </div>
+
+        <div class="backup-grid">
+          <article class="guide-card">
+            <p class="card-label"><svg class="icon" aria-hidden="true"><use href="#icon-backup"></use></svg>おすすめの設定</p>
+            <h3>自動バックアップを設定する</h3>
+            <p>書き込み可能なフォルダを選ぶと、アプリの使用中に BonsaiViu が完全バックアップを更新します。</p>
+            <ol>
+              <li><strong>ホーム</strong>の歯車から<strong>設定</strong>を開き、<strong>エクスポート</strong>をタップします。</li>
+              <li><strong>フォルダを選択…</strong>をタップしてフォルダを選び、Android に求められたらアクセスを許可します。</li>
+              <li><strong>閉じるときに自動保存</strong>にチェックを入れ、選択したフォルダが表示されていることを確認します。</li>
+              <li>変更後、アプリを開いたまま約 30 秒待つか、アプリを終了します。フォルダ内の <code>BonsaiViu_auto-backup.zip</code> が更新されたことを確認してください。</li>
+            </ol>
+            <div class="note"><strong>別のコピーも保管してください：</strong>自動バックアップは前のファイルを上書きし、過去のバージョンを保持しません。日付を付けた手動バックアップも別に保存しましょう。</div>
+          </article>
+
+          <article class="guide-card">
+            <p class="card-label"><svg class="icon" aria-hidden="true"><use href="#icon-backup"></use></svg>必要なときに</p>
+            <h3>手動バックアップを作成する</h3>
+            <p>コレクションの移行や復元には、完全バックアップ <code>.bonsaibak</code> が最適です。</p>
+            <ol>
+              <li><strong>ホーム → 設定 → エクスポート</strong>を開きます。</li>
+              <li><strong>完全バックアップ</strong>の<strong>エクスポート（.bonsaibak）</strong>をタップします。</li>
+              <li>保存先を選び、ファイルを保存します。確認メッセージが表示されるまで待ちます。</li>
+              <li>ファイルを確認し、パソコンや信頼できるクラウドサービスなど、電話以外の場所にコピーを保管します。</li>
+            </ol>
+            <div class="note">エクスポート画面の<strong>バックアップを共有（.bonsaibak）</strong>から、利用可能な共有アプリを使ってコピーを送ることもできます。</div>
+          </article>
+
+          <article class="guide-card restore-card">
+            <p class="card-label"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>コレクションを移行・復元する</p>
+            <div class="restore-layout">
+              <div>
+                <h3>バックアップを復元する</h3>
+                <p>移行先の端末に BonsaiViu をインストールし、バックアップファイルを端末内またはファイルプロバイダから利用できるようにします。</p>
+                <div class="warning"><strong>データを置き換える前に：</strong>移行先にすでにあるコレクションを別途バックアップしてください。置き換えは元に戻せません。</div>
+              </div>
+              <div>
+                <ol>
+                  <li><strong>ホーム → 設定 → インポート / 復元</strong>を開き、<strong>ファイルを選択</strong>をタップします。</li>
+                  <li>完全バックアップ <code>.bonsaibak</code> または自動バックアップの <code>BonsaiViu_auto-backup.zip</code> を選び、アプリに表示される件数を確認します。</li>
+                  <li>インポート方法を選び、完了を待ってから樹木と写真を確認します。新しい端末でバックアップと通知権限を設定してください。</li>
+                </ol>
+                <div class="restore-choices">
+                  <div class="restore-choice">
+                    <strong>追加</strong>
+                    <p>既存のデータにバックアップを追加します。データが空の状態に適しています。既存のコレクションにインポートすると重複する場合があります。</p>
+                  </div>
+                  <div class="restore-choice">
+                    <strong>置き換え</strong>
+                    <p>インポート前に現在のコレクションを削除します。もう一度確認を求められます。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="backup-extra">
+          <div>
+            <h3>完全バックアップには何が含まれますか？</h3>
+            <p>盆栽、鉢、写真、お手入れ履歴、リマインダー、分析シートが含まれます。写真、メモ、購入情報が含まれる場合があるため、ファイルは安全に保管してください。</p>
+          </div>
+          <div>
+            <h3>クラウドストレージを使えますか？</h3>
+            <p>Google Drive、OneDrive、Dropbox などにログインします。<strong>設定 → エクスポート</strong>でクラウドのフォルダを選べるのは、その Android ファイルプロバイダが選択画面に表示され、書き込みを許可する場合のみです。利用できない場合は<strong>バックアップを共有（.bonsaibak）</strong>から手動バックアップをアップロードしてください。アップロードが完了したことを確認しましょう。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="shell faq-layout">
+        <div class="section-heading">
+          <p class="eyebrow">知っておきたいこと</p>
+          <h2>よくある質問。</h2>
+          <p>情報を探す時間を減らし、樹木と過ごす時間を増やしましょう。</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>CSV のエクスポートから復元できますか？</summary>
+            <p>できません。CSV エクスポートは表計算用ファイルの ZIP で、写真ファイルは含まれません。復元には完全バックアップ <code>.bonsaibak</code> または自動バックアップの ZIP を使用してください。</p>
+          </details>
+          <details>
+            <summary>機種変更するには？</summary>
+            <p>古い端末で完全な手動バックアップを作成し、新しい端末からアクセスできる場所にコピーして、<a href="#backups">復元手順</a>に従います。古い端末のデータを削除する前に、復元したコレクションを確認してください。</p>
+          </details>
+          <details>
+            <summary>リマインダーの通知が届かないのはなぜですか？</summary>
+            <p>リマインダーが有効で、BonsaiViu 内と Android のアプリ設定の両方で通知が許可されているか確認してください。Android 13 以降では通知の許可が必要です。バッテリーの制限や Android のスケジュール処理によって通知が遅れることもあります。リマインダーは正確な時刻を保証するアラームではありません。</p>
+          </details>
+          <details>
+            <summary>クラウドにバックアップが見つからないのはなぜですか？</summary>
+            <p><strong>設定 → エクスポート</strong>で選択したフォルダと書き込み権限を確認してください。すべてのクラウドアプリが Android の選択画面に書き込み可能なフォルダを提供するわけではありません。必要に応じて手動バックアップをエクスポートまたは共有し、クラウドアプリでアップロード完了を確認してください。</p>
+          </details>
+          <details>
+            <summary>「すべての樹木」へのお手入れはどう記録されますか？</summary>
+            <p>記録の作成時に有効な樹木が対象です。後から追加した樹木は自動では含まれません。記録を編集して保存すると、対象が更新される場合があります。</p>
+          </details>
+          <details>
+            <summary>樹木をアーカイブするとどうなりますか？</summary>
+            <p>売却、枯死、譲渡として登録した樹木はアーカイブされ、通常のカタログには表示されません。繰り返しのリマインダーも無効になります。カタログのフィルタでアーカイブ済みの樹木を表示できます。</p>
+          </details>
+          <details>
+            <summary>コレクションはクラウドに保存されますか？</summary>
+            <p>初期設定ではコレクションはアプリ内にローカル保存されます。エクスポート、共有、クラウドフォルダの選択によってコピーが別の場所に送信される場合があります。端末のシステムバックアップ設定が適用される場合もあります。Android とクラウドサービスのプライバシー設定を確認してください。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="support-section" id="support">
+      <div class="shell">
+        <div class="support-panel">
+          <div>
+            <p class="eyebrow">BonsaiViu の成長を応援</p>
+            <h2>心を込めて作り、皆さまに支えられています。</h2>
+            <p>BonsaiViu が日々の盆栽のお手入れに役立っていましたら、開発を支援していただけます。寄付は任意ですが、温かいご支援に感謝します。</p>
+          </div>
+          <div class="support-actions">
+            <a class="button button-light" href="https://ko-fi.com/bonsaiviu">
+              <svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
+              Ko-fi で支援
+            </a>
+            <a class="button button-light-outline" href="https://paypal.me/bonsaiviu">PayPal で寄付</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <a class="brand" href="#top">BonsaiViu</a>
+        <p class="footer-copy">盆栽を愛する人のためのコレクション日誌。</p>
+      </div>
+      <nav class="footer-links" aria-label="フッターナビゲーション">
+        <a href="https://play.google.com/store/apps/details?id=com.bonsaiviu">Google Play</a>
+        <a href="https://play.google.com/store/apps/datasafety?id=com.bonsaiviu">データの安全性</a>
+        <a href="#backups">バックアップガイド</a>
+        <a href="#support">支援する</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
