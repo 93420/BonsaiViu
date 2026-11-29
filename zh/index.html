@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#006d3b">
+  <meta name="description" content="了解 BonsaiViu：适用于 Android 的盆景收藏日记。记录养护、设置提醒，并通过备份保护数据。">
+  <title>BonsaiViu | 您的盆景收藏日记</title>
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-leaf" viewBox="0 0 24 24">
+      <path d="M20 4c-9 0-15 3-15 10a5 5 0 0 0 5 5c7 0 10-6 10-15Z"></path>
+      <path d="M4 20c3-4 6-7 11-10"></path>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12 4 4L19 6"></path>
+    </symbol>
+    <symbol id="icon-tree" viewBox="0 0 24 24">
+      <path d="M12 20v-7m0 4-3-3m3 1 3-3"></path>
+      <path d="M7.5 14a3.5 3.5 0 0 1-.6-6.95A5.2 5.2 0 0 1 17 7a3.5 3.5 0 0 1-.5 7"></path>
+      <path d="M8 20h8"></path>
+    </symbol>
+    <symbol id="icon-pot" viewBox="0 0 24 24">
+      <path d="M4 9h16v3H4zM6 12l1.2 6.2A2 2 0 0 0 9.2 20h5.6a2 2 0 0 0 2-1.8L18 12"></path>
+      <path d="M12 9V4m0 2c-1.5 0-3-.8-3.5-2.5M12 7c1.5 0 3-.8 3.5-2.5"></path>
+    </symbol>
+    <symbol id="icon-photo" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+      <circle cx="8" cy="10" r="1.5"></circle>
+      <path d="m4 17 5-4 3 2 3-3 5 5"></path>
+    </symbol>
+    <symbol id="icon-care" viewBox="0 0 24 24">
+      <path d="M12 3c-2.5 3.5-6 7.3-6 11a6 6 0 0 0 12 0c0-3.7-3.5-7.5-6-11Z"></path>
+      <path d="M9 15a3 3 0 0 0 3 3"></path>
+    </symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24">
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-2 7-2 9h16c0-2-2-2-2-9ZM10 20h4"></path>
+    </symbol>
+    <symbol id="icon-notes" viewBox="0 0 24 24">
+      <rect x="5" y="3" width="14" height="18" rx="2"></rect>
+      <path d="M9 8h6M9 12h6M9 16h4"></path>
+    </symbol>
+    <symbol id="icon-backup" viewBox="0 0 24 24">
+      <path d="M4 5h16v14H4zM8 5v5h8V5M8 19v-5h8v5"></path>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14m-6-6 6 6-6 6"></path>
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M20.5 8.5c0 4-4.1 7-8.5 10.5C7.6 15.5 3.5 12.5 3.5 8.5a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"></path>
+    </symbol>
+    <symbol id="icon-language" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M3.5 12h17M12 3c3 3 4 6 4 9s-1 6-4 9M12 3c-3 3-4 6-4 9s1 6 4 9"></path>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="BonsaiViu 首页">
+        <svg class="brand-mark" viewBox="0 0 108 108" aria-hidden="true">
+          <rect width="108" height="108" rx="34" fill="#d3eed6"></rect>
+          <path d="M52 30c8 10-6 20-10 30-2 6-2 12 2 16h20c4-4 2-10-2-16-4-10 0-20-6-30Z" fill="#755536"></path>
+          <g fill="#4a8a50">
+            <path d="M34 34c0-10 8-14 16-12 2-6 10-8 16-4 8-2 14 4 14 12 4 2 4 10-2 12H38c-6-2-6-6-4-8Z"></path>
+            <circle cx="44" cy="22" r="7"></circle>
+            <circle cx="57" cy="17" r="8"></circle>
+            <circle cx="70" cy="22" r="7"></circle>
+            <path d="M18 50c0-6 6-8 10-6 2-4 8-4 10 0 4 0 6 4 4 8H20c-2 0-2-2-2-2Zm48 0c0-6 6-8 10-6 2-4 8-4 10 0 4 0 6 4 4 8H68c-2 0-2-2-2-2Z"></path>
+            <circle cx="26" cy="46" r="5"></circle>
+            <circle cx="35" cy="46" r="5"></circle>
+            <circle cx="74" cy="46" r="5"></circle>
+            <circle cx="83" cy="46" r="5"></circle>
+          </g>
+          <path d="M24 76h60l-2 4H26Zm4 4h52l-4 10H32Zm8 10h8v3h-8Zm28 0h8v3h-8Z" fill="#397546"></path>
+        </svg>
+        <span>BonsaiViu</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#features">功能</a>
+        <a href="#get-started">快速入门</a>
+        <a href="#backups">备份</a>
+        <a href="#faq">常见问题</a>
+        <a class="nav-support" href="#support">支持我们</a>
+      </nav>
+      <details class="language-switch">
+        <summary aria-label="语言：简体中文">
+          <svg class="icon" aria-hidden="true"><use href="#icon-language"></use></svg>
+          <span aria-hidden="true">ZH</span>
+        </summary>
+        <nav aria-label="语言">
+          <ul>
+            <li><a href="../index.html" hreflang="en" lang="en">English</a></li>
+            <li><a href="../fr/index.html" hreflang="fr" lang="fr">Français</a></li>
+            <li><a href="../zh/index.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a></li>
+            <li><a href="../ja/index.html" hreflang="ja" lang="ja">日本語</a></li>
+            <li><a href="../es/index.html" hreflang="es" lang="es">Español</a></li>
+            <li><a href="../ca/index.html" hreflang="ca" lang="ca">Català</a></li>
+            <li><a href="../it/index.html" hreflang="it" lang="it">Italiano</a></li>
+          </ul>
+        </nav>
+      </details>
+      <a class="button header-support" href="#support">支持我们</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="shell">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">为您的树木写一本小日记</p>
+            <h1>悉心培育，珍藏<span>成长故事。</span></h1>
+            <p>了解 BonsaiViu：这款 Android 应用帮助您整理盆景和盆器、记录养护事项，并观察它们随季节变化的模样。</p>
+            <div class="button-row">
+              <a class="button button-primary" href="https://play.google.com/store/apps/details?id=com.bonsaiviu">
+                前往 Google Play 下载
+                <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+              </a>
+              <a class="button button-outline" href="#backups">查看备份指南</a>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 520 470">
+              <defs>
+                <linearGradient id="foliage" x1="0" x2="0.8" y1="0" y2="1">
+                  <stop offset="0" stop-color="#83b973"></stop>
+                  <stop offset="1" stop-color="#3d7c4c"></stop>
+                </linearGradient>
+                <linearGradient id="trunk" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#a38155"></stop>
+                  <stop offset="1" stop-color="#654b31"></stop>
+                </linearGradient>
+              </defs>
+              <circle cx="260" cy="205" r="162" fill="#cee4c3"></circle>
+              <circle cx="385" cy="90" r="20" fill="#f3e7ae"></circle>
+              <path d="M75 132c18 3 28 13 31 30-17-2-27-12-31-30Zm363 103c-18 3-28 13-31 30 17-2 27-12 31-30Z" fill="#a9d1a2"></path>
+              <ellipse cx="260" cy="391" rx="150" ry="15" fill="#b9d1ae"></ellipse>
+              <path d="M227 344c9-22 34-33 42-58 8-24-9-33-14-55-6-24 13-39 16-58l27 2c-6 23-22 37-15 57 7 19 21 29 16 53-4 25-27 41-31 59Z" fill="url(#trunk)"></path>
+              <path d="M270 252c-28 7-42-10-55-25-10-12-21-13-34-12m108 41c31-5 44-23 53-42 6-12 15-17 28-19M271 205c-20-4-32-14-38-30" fill="none" stroke="#755536" stroke-linecap="round" stroke-width="13"></path>
+              <g fill="url(#foliage)">
+                <path d="M137 177c-1-19 13-32 31-32 5-24 26-38 49-33 10-25 43-34 65-19 19-9 43 2 49 23 23-2 39 15 37 34 21 4 30 18 27 33-3 16-20 25-39 24H174c-23 0-37-11-37-30Z"></path>
+                <path d="M69 238c0-15 11-25 25-26 5-17 20-26 36-22 9-15 29-19 44-10 15-5 31 5 34 19 18-1 29 11 28 25 13 4 19 14 16 24-3 12-15 18-29 18H102c-20 0-33-10-33-28Z"></path>
+                <path d="M314 230c0-14 11-24 25-24 5-17 19-26 35-23 9-15 29-18 43-9 15-4 29 5 33 19 17-1 28 10 27 24 13 4 18 14 15 24-3 11-14 17-29 17H347c-20 0-33-10-33-28Z"></path>
+              </g>
+              <path d="M164 167c8-11 20-16 33-15m154 69c7-8 17-11 27-10M91 232c6-7 14-10 23-9" fill="none" stroke="#b3d89e" stroke-linecap="round" stroke-width="5" opacity=".55"></path>
+              <path d="M145 337h230l-13 47c-2 9-10 15-19 15H177c-9 0-17-6-19-15Z" fill="#5c8c59"></path>
+              <path d="M139 327h242a7 7 0 0 1 7 7v5H132v-5a7 7 0 0 1 7-7Z" fill="#80ae6e"></path>
+              <path d="M178 399h28l-3 9h-22Zm136 0h28l-3 9h-22Z" fill="#49744d"></path>
+            </svg>
+            <div class="hero-art-label">
+              <div class="icon-box">
+                <svg class="icon"><use href="#icon-leaf"></use></svg>
+              </div>
+              <div>
+                <strong>关爱每个细节</strong>
+                <span>将收藏、养护与回忆汇集一处。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="facts" aria-label="基本信息">
+          <span class="fact"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Android 10 或更高版本</span>
+          <span class="fact"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>支持 7 种语言</span>
+          <span class="fact"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>无需创建账户</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">陪伴每个季节</p>
+          <h2>收藏所需，一处掌握。</h2>
+          <p>从第一张照片到多年的悉心照料，保存每棵树独一无二的细节。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-tree"></use></svg></div>
+            <h3>为每棵树建立档案</h3>
+            <p>记录树种、造型、树龄、尺寸、来源、购买详情和笔记。搜索收藏，并保留已归档树木的记录。</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-pot"></use></svg></div>
+            <h3>为盆器留一席之地</h3>
+            <p>按材质、形状、颜色和尺寸整理盆器。将可用盆器关联到盆景，轻松找到闲置的盆器。</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-photo"></use></svg></div>
+            <h3>见证它们的变化</h3>
+            <p>从相机、手机或应用中已有的照片添加图片。整理视角、日期和笔记，选择封面照片并浏览图库。</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-care"></use></svg></div>
+            <h3>保存养护历史</h3>
+            <p>为单棵树、选定的树木或整个收藏记录浇水、修剪、换盆、施肥、绑扎、治疗等事项。</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-bell"></use></svg></div>
+            <h3>记住重要的事</h3>
+            <p>创建一次性提醒，或按天、周、月重复的提醒。在首页查看今天和未来七天的提醒。</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-notes"></use></svg></div>
+            <h3>追踪成长</h3>
+            <p>创建带日期的分析记录，记录尺寸、健康状况、根系、观察和目标。年度提醒帮助您持续跟踪。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section start-section" id="get-started">
+      <div class="shell start-layout">
+        <div class="start-intro">
+          <p class="eyebrow">快速入门</p>
+          <h2>欢迎来到您的盆景空间。</h2>
+          <p>从一棵树开始，按需添加详情。收藏保存在您的设备上，无需创建账户。</p>
+          <div class="language-note">
+            <strong>七种语言任您选择。</strong>
+            英语、法语、加泰罗尼亚语、西班牙语、意大利语、日语和中文。您可以稍后在<strong>设置 → 语言</strong>中更改语言。
+          </div>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-number">1</span>
+            <div>
+              <h3>安装应用并选择语言</h3>
+              <p>在搭载 Android 10 或更高版本的设备上<a href="https://play.google.com/store/apps/details?id=com.bonsaiviu">从 Google Play 安装 BonsaiViu</a>。首次启动时选择语言。</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number">2</span>
+            <div>
+              <h3>添加盆景或盆器</h3>
+              <p>在<strong>首页</strong>点击<strong>＋</strong>，选择<strong>盆景</strong>或<strong>花盆</strong>。填写想要保存的详情，添加照片并保存。您可以为树木关联可用盆器。</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number">3</span>
+            <div>
+              <h3>记录养护并设置提醒</h3>
+              <p>在<strong>养护</strong>中添加记录，并可选择创建提醒。在<strong>更多 → 提醒</strong>中管理提醒。请在应用中启用通知，并在 Android 提示时授予通知权限。</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number">4</span>
+            <div>
+              <h3>记录并保护成长历程</h3>
+              <p>浏览<strong>更多 → 图库</strong>和<strong>更多 → 分析表</strong>。然后<a href="#backups">设置备份</a>，以便在其他设备上恢复收藏。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="backups">
+      <div class="shell">
+        <div class="backup-intro">
+          <div class="section-heading">
+            <p class="eyebrow">也请保护您的数据</p>
+            <h2>一份备份，大有帮助。</h2>
+            <p>您的收藏保存在设备上。更换手机、卸载应用或进行重大修改前，请另存一份备份。</p>
+          </div>
+          <div class="backup-badge"><svg class="icon" aria-hidden="true"><use href="#icon-backup"></use></svg>完整备份包含照片</div>
+        </div>
+
+        <div class="backup-grid">
+          <article class="guide-card">
+            <p class="card-label"><svg class="icon" aria-hidden="true"><use href="#icon-backup"></use></svg>推荐设置</p>
+            <h3>设置自动备份</h3>
+            <p>选择一个可写入的文件夹，让 BonsaiViu 在您使用应用时更新完整备份。</p>
+            <ol>
+              <li>在<strong>首页</strong>点击<strong>设置</strong>齿轮，然后点击<strong>导出</strong>。</li>
+              <li>点击<strong>选择文件夹…</strong>，选择一个文件夹，并在 Android 提示时授予访问权限。</li>
+              <li>勾选<strong>关闭时自动备份</strong>，并确认显示的是所选文件夹。</li>
+              <li>修改数据后，让应用保持打开约 30 秒，或退出应用。检查文件夹中的 <code>BonsaiViu_auto-backup.zip</code> 是否已更新。</li>
+            </ol>
+            <div class="note"><strong>请另存一份备份：</strong>自动备份会覆盖之前的文件，不会保留历史版本。也请单独保存带日期的手动备份。</div>
+          </article>
+
+          <article class="guide-card">
+            <p class="card-label"><svg class="icon" aria-hidden="true"><use href="#icon-backup"></use></svg>需要时随时使用</p>
+            <h3>创建手动备份</h3>
+            <p>完整的 <code>.bonsaibak</code> 备份最适合迁移或恢复收藏。</p>
+            <ol>
+              <li>打开<strong>首页 → 设置 → 导出</strong>。</li>
+              <li>在<strong>完整备份</strong>下点击<strong>导出（.bonsaibak）</strong>。</li>
+              <li>选择保存位置并保存文件，等待确认消息。</li>
+              <li>检查文件，并在手机以外保留一份副本，例如保存在电脑或可信的云服务中。</li>
+            </ol>
+            <div class="note">您也可以在导出页面使用<strong>分享备份（.bonsaibak）</strong>，通过可用的分享应用发送副本。</div>
+          </article>
+
+          <article class="guide-card restore-card">
+            <p class="card-label"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>迁移或恢复收藏</p>
+            <div class="restore-layout">
+              <div>
+                <h3>恢复备份</h3>
+                <p>在目标设备上安装 BonsaiViu，并确保可以从本地或文件提供程序访问备份文件。</p>
+                <div class="warning"><strong>替换数据之前：</strong>请先单独备份目标设备上已有的收藏。替换操作无法撤销。</div>
+              </div>
+              <div>
+                <ol>
+                  <li>打开<strong>首页 → 设置 → 导入 / 恢复</strong>，然后点击<strong>选择文件</strong>。</li>
+                  <li>选择完整的 <code>.bonsaibak</code> 文件或自动备份文件 <code>BonsaiViu_auto-backup.zip</code>，检查应用显示的数量。</li>
+                  <li>选择导入方式，等待完成，然后检查树木和照片。在新设备上配置备份和通知权限。</li>
+                </ol>
+                <div class="restore-choices">
+                  <div class="restore-choice">
+                    <strong>添加</strong>
+                    <p>将备份添加到现有数据中。适合空白安装；导入已有收藏时可能产生重复数据。</p>
+                  </div>
+                  <div class="restore-choice">
+                    <strong>替换</strong>
+                    <p>导入前删除当前收藏。系统会要求再次确认。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="backup-extra">
+          <div>
+            <h3>完整备份包含哪些内容？</h3>
+            <p>盆景、盆器、照片、养护历史、提醒和分析记录。请妥善保管文件：其中可能包含照片、笔记和购买详情。</p>
+          </div>
+          <div>
+            <h3>可以使用云存储吗？</h3>
+            <p>登录 Google Drive、OneDrive 或 Dropbox 等服务。在<strong>设置 → 导出</strong>中，仅当云服务的 Android 文件提供程序出现在选择器中且允许写入时，才能选择云文件夹。否则，请使用<strong>分享备份（.bonsaibak）</strong>上传手动备份。请确认上传已完成。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="shell faq-layout">
+        <div class="section-heading">
+          <p class="eyebrow">实用信息</p>
+          <h2>常见问题解答。</h2>
+          <p>多花时间照顾树木，少花时间寻找信息。</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>可以恢复 CSV 导出文件吗？</summary>
+            <p>不可以。CSV 导出是包含电子表格文件的 ZIP，不包含照片文件。要恢复收藏，请使用完整的 <code>.bonsaibak</code> 备份或自动备份 ZIP。</p>
+          </details>
+          <details>
+            <summary>如何更换手机？</summary>
+            <p>在旧手机上创建完整的手动备份，将其复制到新手机可访问的位置，然后按照<a href="#backups">恢复步骤</a>操作。确认收藏已恢复后，再删除旧手机上的任何内容。</p>
+          </details>
+          <details>
+            <summary>为什么没有收到提醒通知？</summary>
+            <p>确认提醒已启用，并检查 BonsaiViu 内和 Android 应用设置中的通知是否都已开启。Android 13 及更高版本需要通知权限。电池限制和 Android 调度也可能延迟通知；提醒并非精确闹钟。</p>
+          </details>
+          <details>
+            <summary>为什么在云端找不到备份？</summary>
+            <p>在<strong>设置 → 导出</strong>中检查所选文件夹及其写入权限。并非所有云应用都在 Android 选择器中提供可写入的文件夹。必要时，导出或分享手动备份，并确认云应用已完成上传。</p>
+          </details>
+          <details>
+            <summary>为「所有树木」记录养护时会发生什么？</summary>
+            <p>选择范围包括创建记录时所有活跃的树木。之后添加的树木不会自动包含在内；编辑并保存记录可能会更新选择范围。</p>
+          </details>
+          <details>
+            <summary>归档树木后会发生什么？</summary>
+            <p>标记为已出售、已死亡或已赠送的树木会被归档，默认不显示在目录中，其重复提醒也会停用。使用目录筛选器查看已归档的树木。</p>
+          </details>
+          <details>
+            <summary>我的收藏存储在云端吗？</summary>
+            <p>默认情况下，收藏保存在应用本地。导出、分享或选择云文件夹可能会将副本发送到其他位置。手机的系统备份设置也可能生效；请检查 Android 和云服务提供商的隐私设置。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="support-section" id="support">
+      <div class="shell">
+        <div class="support-panel">
+          <div>
+            <p class="eyebrow">帮助 BonsaiViu 持续成长</p>
+            <h2>用心打造，感谢您的支持。</h2>
+            <p>如果 BonsaiViu 是您盆景养护的一部分，欢迎支持它的开发。捐赠完全自愿，我们衷心感谢。</p>
+          </div>
+          <div class="support-actions">
+            <a class="button button-light" href="https://ko-fi.com/bonsaiviu">
+              <svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
+              通过 Ko-fi 支持
+            </a>
+            <a class="button button-light-outline" href="https://paypal.me/bonsaiviu">通过 PayPal 捐赠</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <a class="brand" href="#top">BonsaiViu</a>
+        <p class="footer-copy">为盆景爱好者打造的收藏日记。</p>
+      </div>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="https://play.google.com/store/apps/details?id=com.bonsaiviu">Google Play</a>
+        <a href="https://play.google.com/store/apps/datasafety?id=com.bonsaiviu">数据安全</a>
+        <a href="#backups">备份指南</a>
+        <a href="#support">支持我们</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
