@@ -1,0 +1,1267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#006d3b">
+  <meta name="description" content="Discover BonsaiViu, the Android journal for your bonsai collection. Learn how to track care, set reminders, and protect your data with backups.">
+  <title>BonsaiViu | Your bonsai collection journal</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --primary: #006d3b;
+      --primary-dark: #004d2b;
+      --primary-container: #d3eed6;
+      --on-primary-container: #00210e;
+      --ink: #17241b;
+      --muted: #4a5d50;
+      --surface: #ffffff;
+      --background: #f7faf6;
+      --outline: #d7e3d6;
+      --soft-green: #edf5e9;
+      --shadow: 0 18px 50px rgba(27, 62, 34, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--primary);
+      text-underline-offset: 0.2em;
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid #007b42;
+      outline-offset: 4px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+    }
+
+    h2 {
+      margin-bottom: 1rem;
+      font-size: clamp(2rem, 3.8vw, 3.25rem);
+    }
+
+    h3 {
+      margin-bottom: 0.65rem;
+      font-size: 1.2rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    code {
+      overflow-wrap: anywhere;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.9em;
+    }
+
+    section[id],
+    main[id] {
+      scroll-margin-top: 9rem;
+    }
+
+    .shell {
+      width: min(100% - 3rem, 72rem);
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 20;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-radius: 0.75rem;
+      background: var(--on-primary-container);
+      color: #fff;
+      transform: translateY(-160%);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .icon {
+      width: 1.35rem;
+      height: 1.35rem;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgba(104, 132, 108, 0.18);
+      background: rgba(247, 250, 246, 0.96);
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      display: flex;
+      min-height: 5rem;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--on-primary-container);
+      font-size: 1.25rem;
+      font-weight: 750;
+      letter-spacing: -0.04em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 2.5rem;
+      height: 2.5rem;
+      flex: none;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(1rem, 2.5vw, 2rem);
+      margin-left: auto;
+    }
+
+    .main-nav a {
+      padding-block: 0.55rem;
+      color: #334b3a;
+      font-size: 0.9rem;
+      font-weight: 650;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .main-nav a:hover,
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 3rem;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.7rem 1.35rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+      text-decoration: none;
+      transition: background-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .button-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .button-primary:hover {
+      background: var(--primary-dark);
+      box-shadow: 0 4px 14px rgba(0, 77, 43, 0.18);
+    }
+
+    .button-outline {
+      border-color: #9bad9e;
+      background: transparent;
+      color: var(--primary-dark);
+    }
+
+    .button-outline:hover {
+      background: #e7f2e7;
+    }
+
+    .header-support {
+      flex: none;
+      min-height: 2.7rem;
+      padding-inline: 1.15rem;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.875rem;
+    }
+
+    .header-support:hover {
+      background: #bde2c2;
+    }
+
+    .hero {
+      overflow: hidden;
+      padding: clamp(3.5rem, 7vw, 6.5rem) 0 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.03fr 0.97fr;
+      align-items: center;
+      gap: clamp(2.5rem, 6vw, 6rem);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: #65a76e;
+      content: "";
+    }
+
+    .hero h1 {
+      max-width: 11ch;
+      margin-bottom: 1.3rem;
+      font-size: clamp(3.3rem, 6.6vw, 6rem);
+      font-weight: 750;
+      letter-spacing: -0.065em;
+      line-height: 1.02;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero-copy > p:not(.eyebrow) {
+      max-width: 35rem;
+      margin-bottom: 1.8rem;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 1.45vw, 1.2rem);
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .hero-art {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      padding: 1rem 1rem 0;
+      border: 1px solid #d5e5ce;
+      border-radius: 2.5rem;
+      background: linear-gradient(145deg, #eff7e9, #dcebd4);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-art > svg {
+      display: block;
+      width: 100%;
+      max-height: 28rem;
+    }
+
+    .hero-art-label {
+      position: absolute;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 1rem 1.15rem;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 1.3rem;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 24px rgba(41, 79, 45, 0.08);
+    }
+
+    .hero-art-label strong,
+    .hero-art-label span {
+      display: block;
+    }
+
+    .hero-art-label strong {
+      font-size: 0.95rem;
+    }
+
+    .hero-art-label span {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .icon-box {
+      display: inline-flex;
+      width: 3rem;
+      height: 3rem;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      border-radius: 1rem;
+      background: var(--primary-container);
+      color: var(--primary-dark);
+    }
+
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 2rem;
+      margin-top: 3rem;
+      padding: 1.35rem 0;
+      border-top: 1px solid var(--outline);
+      border-bottom: 1px solid var(--outline);
+      color: #344b3b;
+      font-size: 0.9rem;
+      font-weight: 650;
+    }
+
+    .fact {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .fact .icon {
+      width: 1.1rem;
+      height: 1.1rem;
+      color: var(--primary);
+    }
+
+    .section {
+      padding: clamp(4.5rem, 8vw, 7rem) 0;
+    }
+
+    .section-heading {
+      max-width: 43rem;
+      margin-bottom: 2.4rem;
+    }
+
+    .section-heading > p:not(.eyebrow) {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .feature-card {
+      padding: 1.6rem;
+      border: 1px solid var(--outline);
+      border-radius: 1.6rem;
+      background: var(--surface);
+    }
+
+    .feature-card .icon-box {
+      margin-bottom: 1.45rem;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .start-section {
+      background: #edf5e9;
+    }
+
+    .start-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(3rem, 7vw, 7rem);
+    }
+
+    .start-intro {
+      max-width: 28rem;
+    }
+
+    .start-intro > p:not(.eyebrow) {
+      color: var(--muted);
+    }
+
+    .language-note {
+      margin-top: 2rem;
+      padding: 1.25rem;
+      border: 1px solid #cddfc9;
+      border-radius: 1.25rem;
+      background: rgba(255, 255, 255, 0.65);
+      font-size: 0.9rem;
+    }
+
+    .language-note strong {
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .steps {
+      display: grid;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .steps li {
+      display: grid;
+      grid-template-columns: 2.75rem 1fr;
+      gap: 1rem;
+      padding: 0 0 1.65rem;
+    }
+
+    .steps li:last-child {
+      padding-bottom: 0;
+    }
+
+    .step-number {
+      display: grid;
+      width: 2.75rem;
+      height: 2.75rem;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 750;
+    }
+
+    .steps h3 {
+      margin: 0.15rem 0 0.4rem;
+    }
+
+    .steps p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .backup-intro {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+    }
+
+    .backup-intro .section-heading {
+      margin-bottom: 0;
+    }
+
+    .backup-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .backup-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2.4rem;
+    }
+
+    .guide-card {
+      padding: clamp(1.4rem, 3vw, 2rem);
+      border: 1px solid var(--outline);
+      border-radius: 1.6rem;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .guide-card h3 {
+      font-size: 1.35rem;
+    }
+
+    .card-label {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .card-label .icon {
+      width: 1.15rem;
+      height: 1.15rem;
+    }
+
+    .guide-card > p:not(.card-label),
+    .guide-card li {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .guide-card ol {
+      display: grid;
+      gap: 0.8rem;
+      padding-left: 1.4rem;
+    }
+
+    .guide-card li::marker {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .guide-card strong {
+      color: var(--ink);
+    }
+
+    .note {
+      margin-top: 1.4rem;
+      padding: 1rem 1.1rem;
+      border-radius: 1rem;
+      background: #edf5e9;
+      color: #294c32;
+      font-size: 0.9rem;
+    }
+
+    .restore-card {
+      grid-column: 1 / -1;
+    }
+
+    .restore-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 1.5rem 3rem;
+    }
+
+    .restore-layout ol {
+      margin-top: 0;
+    }
+
+    .restore-choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.2rem;
+    }
+
+    .restore-choice {
+      padding: 1rem;
+      border-radius: 1rem;
+      background: #f1f6ef;
+      font-size: 0.9rem;
+    }
+
+    .restore-choice strong {
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .restore-choice p {
+      color: var(--muted);
+    }
+
+    .warning {
+      margin-top: 1.25rem;
+      padding: 1rem 1.1rem;
+      border-left: 4px solid #a34a24;
+      border-radius: 0.25rem 1rem 1rem 0.25rem;
+      background: #fff1e9;
+      color: #63341e;
+      font-size: 0.9rem;
+    }
+
+    .backup-extra {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem 3rem;
+      margin-top: 2rem;
+      padding: 0.5rem 0;
+    }
+
+    .backup-extra h3 {
+      font-size: 1.1rem;
+    }
+
+    .backup-extra p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .faq-section {
+      background: #edf5e9;
+    }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: clamp(3rem, 7vw, 7rem);
+    }
+
+    .faq-list {
+      border-top: 1px solid #cbdcc9;
+    }
+
+    details {
+      border-bottom: 1px solid #cbdcc9;
+    }
+
+    summary {
+      display: flex;
+      min-height: 4rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 1rem 0;
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      flex: none;
+      color: var(--primary);
+      content: "+";
+      font-size: 1.5rem;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      max-width: 40rem;
+      margin-bottom: 1.35rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .support-section {
+      padding: 5rem 0;
+    }
+
+    .support-panel {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      overflow: hidden;
+      padding: clamp(2rem, 5vw, 3.5rem);
+      border-radius: 2rem;
+      background: #083d26;
+      color: #fff;
+    }
+
+    .support-panel .eyebrow {
+      color: #b8e4ba;
+    }
+
+    .support-panel h2 {
+      max-width: 15ch;
+    }
+
+    .support-panel p:not(.eyebrow) {
+      max-width: 35rem;
+      color: #dfeddf;
+    }
+
+    .support-actions {
+      display: grid;
+      min-width: 13.5rem;
+      gap: 0.75rem;
+    }
+
+    .button-light {
+      background: #d1efd0;
+      color: #00391f;
+    }
+
+    .button-light:hover {
+      background: #e2f6e0;
+    }
+
+    .button-light-outline {
+      border-color: #c5dfca;
+      color: #fff;
+    }
+
+    .button-light-outline:hover {
+      background: #1e573a;
+    }
+
+    .site-footer {
+      padding: 1.5rem 0 2.5rem;
+      border-top: 1px solid var(--outline);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+    }
+
+    .footer-copy {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+    }
+
+    .footer-links a {
+      color: #344b3b;
+      font-size: 0.85rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    @media (max-width: 860px) {
+      .header-inner {
+        min-height: auto;
+        flex-wrap: wrap;
+        gap: 0 1rem;
+        padding-top: 0.7rem;
+      }
+
+      .header-support {
+        margin-left: auto;
+      }
+
+      .main-nav {
+        order: 3;
+        width: 100%;
+        justify-content: flex-start;
+        gap: 1.5rem;
+        overflow-x: auto;
+        margin: 0;
+        padding: 0.25rem 0 0.4rem;
+      }
+
+      .hero-grid,
+      .start-layout,
+      .faq-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        max-width: 42rem;
+      }
+
+      .hero-art {
+        width: min(100%, 34rem);
+        justify-self: center;
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .start-intro {
+        max-width: 43rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .shell {
+        width: min(100% - 2rem, 72rem);
+      }
+
+      .main-nav {
+        gap: 1.15rem;
+      }
+
+      .main-nav a {
+        font-size: 0.82rem;
+      }
+
+      .hero {
+        padding-top: 3rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(3rem, 13vw, 4.5rem);
+      }
+
+      .hero-art {
+        border-radius: 1.75rem;
+      }
+
+      .hero-art-label {
+        right: 0.75rem;
+        bottom: 0.75rem;
+        left: 0.75rem;
+      }
+
+      .facts {
+        gap: 0.75rem 1.25rem;
+      }
+
+      .feature-grid,
+      .backup-grid,
+      .restore-layout,
+      .backup-extra,
+      .support-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .restore-card {
+        grid-column: auto;
+      }
+
+      .support-actions {
+        min-width: 0;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .restore-choices {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .button {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-leaf" viewBox="0 0 24 24">
+      <path d="M20 4c-9 0-15 3-15 10a5 5 0 0 0 5 5c7 0 10-6 10-15Z"></path>
+      <path d="M4 20c3-4 6-7 11-10"></path>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12 4 4L19 6"></path>
+    </symbol>
+    <symbol id="icon-tree" viewBox="0 0 24 24">
+      <path d="M12 20v-7m0 4-3-3m3 1 3-3"></path>
+      <path d="M7.5 14a3.5 3.5 0 0 1-.6-6.95A5.2 5.2 0 0 1 17 7a3.5 3.5 0 0 1-.5 7"></path>
+      <path d="M8 20h8"></path>
+    </symbol>
+    <symbol id="icon-pot" viewBox="0 0 24 24">
+      <path d="M4 9h16v3H4zM6 12l1.2 6.2A2 2 0 0 0 9.2 20h5.6a2 2 0 0 0 2-1.8L18 12"></path>
+      <path d="M12 9V4m0 2c-1.5 0-3-.8-3.5-2.5M12 7c1.5 0 3-.8 3.5-2.5"></path>
+    </symbol>
+    <symbol id="icon-photo" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+      <circle cx="8" cy="10" r="1.5"></circle>
+      <path d="m4 17 5-4 3 2 3-3 5 5"></path>
+    </symbol>
+    <symbol id="icon-care" viewBox="0 0 24 24">
+      <path d="M12 3c-2.5 3.5-6 7.3-6 11a6 6 0 0 0 12 0c0-3.7-3.5-7.5-6-11Z"></path>
+      <path d="M9 15a3 3 0 0 0 3 3"></path>
+    </symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24">
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-2 7-2 9h16c0-2-2-2-2-9ZM10 20h4"></path>
+    </symbol>
+    <symbol id="icon-notes" viewBox="0 0 24 24">
+      <rect x="5" y="3" width="14" height="18" rx="2"></rect>
+      <path d="M9 8h6M9 12h6M9 16h4"></path>
+    </symbol>
+    <symbol id="icon-backup" viewBox="0 0 24 24">
+      <path d="M4 5h16v14H4zM8 5v5h8V5M8 19v-5h8v5"></path>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14m-6-6 6 6-6 6"></path>
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M20.5 8.5c0 4-4.1 7-8.5 10.5C7.6 15.5 3.5 12.5 3.5 8.5a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"></path>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="BonsaiViu home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="15" fill="#d3eed6"></rect>
+          <path d="M22 33c3-5 4-8 2-13m1 6c3-1 5-3 6-6m-7 4c-3-1-5-3-6-5" fill="none" stroke="#705a3b" stroke-linecap="round" stroke-width="3"></path>
+          <path d="M10 19c0-3 2-5 5-5 1-4 5-6 9-5 3-2 8 0 9 4 4 0 6 3 6 6s-3 5-6 5H16c-4 0-6-2-6-5Z" fill="#4a8a50"></path>
+          <path d="M14 33h20l-2 6H16z" fill="#397546"></path>
+          <path d="M13 32h22v3H13z" fill="#58945a"></path>
+        </svg>
+        <span>BonsaiViu</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#get-started">Get started</a>
+        <a href="#backups">Backups</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="button header-support" href="#support">Support</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="shell">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">A little journal for your trees</p>
+            <h1>Grow your trees. Keep their <span>story.</span></h1>
+            <p>Meet BonsaiViu, the Android app for cataloging your bonsai and pots, remembering their care, and watching them grow through the seasons.</p>
+            <div class="button-row">
+              <a class="button button-primary" href="https://play.google.com/store/apps/details?id=com.bonsaiviu">
+                Get it on Google Play
+                <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+              </a>
+              <a class="button button-outline" href="#backups">Explore the backup guide</a>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 520 470">
+              <defs>
+                <linearGradient id="foliage" x1="0" x2="0.8" y1="0" y2="1">
+                  <stop offset="0" stop-color="#83b973"></stop>
+                  <stop offset="1" stop-color="#3d7c4c"></stop>
+                </linearGradient>
+                <linearGradient id="trunk" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#a38155"></stop>
+                  <stop offset="1" stop-color="#654b31"></stop>
+                </linearGradient>
+              </defs>
+              <circle cx="260" cy="205" r="162" fill="#cee4c3"></circle>
+              <circle cx="385" cy="90" r="20" fill="#f3e7ae"></circle>
+              <path d="M75 132c18 3 28 13 31 30-17-2-27-12-31-30Zm363 103c-18 3-28 13-31 30 17-2 27-12 31-30Z" fill="#a9d1a2"></path>
+              <ellipse cx="260" cy="391" rx="150" ry="15" fill="#b9d1ae"></ellipse>
+              <path d="M227 344c9-22 34-33 42-58 8-24-9-33-14-55-6-24 13-39 16-58l27 2c-6 23-22 37-15 57 7 19 21 29 16 53-4 25-27 41-31 59Z" fill="url(#trunk)"></path>
+              <path d="M270 252c-28 7-42-10-55-25-10-12-21-13-34-12m108 41c31-5 44-23 53-42 6-12 15-17 28-19M271 205c-20-4-32-14-38-30" fill="none" stroke="#755536" stroke-linecap="round" stroke-width="13"></path>
+              <g fill="url(#foliage)">
+                <path d="M137 177c-1-19 13-32 31-32 5-24 26-38 49-33 10-25 43-34 65-19 19-9 43 2 49 23 23-2 39 15 37 34 21 4 30 18 27 33-3 16-20 25-39 24H174c-23 0-37-11-37-30Z"></path>
+                <path d="M69 238c0-15 11-25 25-26 5-17 20-26 36-22 9-15 29-19 44-10 15-5 31 5 34 19 18-1 29 11 28 25 13 4 19 14 16 24-3 12-15 18-29 18H102c-20 0-33-10-33-28Z"></path>
+                <path d="M314 230c0-14 11-24 25-24 5-17 19-26 35-23 9-15 29-18 43-9 15-4 29 5 33 19 17-1 28 10 27 24 13 4 18 14 15 24-3 11-14 17-29 17H347c-20 0-33-10-33-28Z"></path>
+              </g>
+              <path d="M164 167c8-11 20-16 33-15m154 69c7-8 17-11 27-10M91 232c6-7 14-10 23-9" fill="none" stroke="#b3d89e" stroke-linecap="round" stroke-width="5" opacity=".55"></path>
+              <path d="M145 337h230l-13 47c-2 9-10 15-19 15H177c-9 0-17-6-19-15Z" fill="#5c8c59"></path>
+              <path d="M139 327h242a7 7 0 0 1 7 7v5H132v-5a7 7 0 0 1 7-7Z" fill="#80ae6e"></path>
+              <path d="M178 399h28l-3 9h-22Zm136 0h28l-3 9h-22Z" fill="#49744d"></path>
+            </svg>
+            <div class="hero-art-label">
+              <div class="icon-box">
+                <svg class="icon"><use href="#icon-leaf"></use></svg>
+              </div>
+              <div>
+                <strong>Rooted in the details</strong>
+                <span>Your collection, care, and memories together.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="facts" aria-label="At a glance">
+          <span class="fact"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Android 10 and later</span>
+          <span class="fact"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Available in 7 languages</span>
+          <span class="fact"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>No account needed</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">Made for every season</p>
+          <h2>Everything your collection needs, in one place.</h2>
+          <p>From the first photo to years of care, keep the details that make each tree yours.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-tree"></use></svg></div>
+            <h3>A profile for every tree</h3>
+            <p>Record species, style, age, dimensions, origin, purchase details, and notes. Search your collection and keep a record of archived trees.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-pot"></use></svg></div>
+            <h3>Give your pots a place</h3>
+            <p>Catalog pots by material, shape, color, and dimensions. Associate an available pot with a bonsai and find free pots more easily.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-photo"></use></svg></div>
+            <h3>See how they change</h3>
+            <p>Add photos from your camera, phone, or the app's existing photos. Organize views, dates, and notes, choose a profile photo, and explore the gallery.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-care"></use></svg></div>
+            <h3>Keep a care history</h3>
+            <p>Record watering, pruning, repotting, fertilizing, wiring, treatments, and more for one tree, selected trees, or your whole collection.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-bell"></use></svg></div>
+            <h3>Remember what matters</h3>
+            <p>Create one-time or recurring reminders in days, weeks, or months. See today's and the next seven days' reminders on the home screen.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-notes"></use></svg></div>
+            <h3>Reflect on their progress</h3>
+            <p>Create dated analysis sheets for measurements, health, roots, observations, and goals. An annual reminder helps you follow up.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section start-section" id="get-started">
+      <div class="shell start-layout">
+        <div class="start-intro">
+          <p class="eyebrow">Getting started</p>
+          <h2>Make yourself at home.</h2>
+          <p>Start with one tree, then add as much detail as you like. Your collection is stored on your device, and there is no account to create.</p>
+          <div class="language-note">
+            <strong>Seven languages, your choice.</strong>
+            English, French, Catalan, Spanish, Italian, Japanese, and Chinese. You can change the language later in <strong>Settings → Language</strong>.
+          </div>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-number">1</span>
+            <div>
+              <h3>Install and choose your language</h3>
+              <p><a href="https://play.google.com/store/apps/details?id=com.bonsaiviu">Install BonsaiViu from Google Play</a> on an Android 10 or later device. Choose your language when the app first opens.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number">2</span>
+            <div>
+              <h3>Add a bonsai or pot</h3>
+              <p>On <strong>Home</strong>, tap <strong>+</strong> and choose <strong>Bonsai</strong> or <strong>Pot</strong>. Enter the details you want to keep, add photos, and save. You can link an available pot to a tree.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number">3</span>
+            <div>
+              <h3>Record care and set reminders</h3>
+              <p>Use <strong>Care</strong> to add an entry and optionally create a reminder. Find and manage reminders under <strong>More → Reminders</strong>. Enable notifications in the app and, when asked, in Android.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number">4</span>
+            <div>
+              <h3>Capture progress and protect it</h3>
+              <p>Explore <strong>More → Gallery</strong> and <strong>More → Analysis sheets</strong>. Then <a href="#backups">set up a backup</a> so your collection can travel with you to another device.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="backups">
+      <div class="shell">
+        <div class="backup-intro">
+          <div class="section-heading">
+            <p class="eyebrow">Your data, taken care of</p>
+            <h2>A little backup goes a long way.</h2>
+            <p>Your collection lives on your device. Keep a separate copy before changing phones, uninstalling the app, or making major changes.</p>
+          </div>
+          <div class="backup-badge"><svg class="icon" aria-hidden="true"><use href="#icon-backup"></use></svg>Photos included in full backups</div>
+        </div>
+
+        <div class="backup-grid">
+          <article class="guide-card">
+            <p class="card-label"><svg class="icon" aria-hidden="true"><use href="#icon-backup"></use></svg>Recommended setup</p>
+            <h3>Set up automatic backups</h3>
+            <p>Choose a writable folder and let BonsaiViu update a full backup as you use the app.</p>
+            <ol>
+              <li>From <strong>Home</strong>, tap the <strong>Settings</strong> gear, then <strong>Export</strong>.</li>
+              <li>Tap <strong>Choose folder…</strong>, select a folder, and grant access when Android asks.</li>
+              <li>Check <strong>Automatic on close</strong> and make sure your chosen folder is displayed.</li>
+              <li>After a change, wait about 30 seconds with the app running or leave the app. Check your folder for <code>BonsaiViu_auto-backup.zip</code> and verify that it has been updated.</li>
+            </ol>
+            <div class="note"><strong>Keep another copy:</strong> the automatic backup replaces the previous file; it is not a history of older versions. Save dated manual backups separately, too.</div>
+          </article>
+
+          <article class="guide-card">
+            <p class="card-label"><svg class="icon" aria-hidden="true"><use href="#icon-backup"></use></svg>Any time you need it</p>
+            <h3>Create a manual backup</h3>
+            <p>A full <code>.bonsaibak</code> backup is the best choice for moving or restoring your collection.</p>
+            <ol>
+              <li>Open <strong>Home → Settings → Export</strong>.</li>
+              <li>Under <strong>Full backup</strong>, tap <strong>Export (.bonsaibak)</strong>.</li>
+              <li>Choose a destination and save the file. Wait for the confirmation message.</li>
+              <li>Check the file, then keep a copy somewhere other than your phone, such as a computer or a trusted cloud service.</li>
+            </ol>
+            <div class="note">You can also use <strong>Share backup (.bonsaibak)</strong> in the Export screen to send a copy using an available sharing app.</div>
+          </article>
+
+          <article class="guide-card restore-card">
+            <p class="card-label"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>Moving or recovering your collection</p>
+            <div class="restore-layout">
+              <div>
+                <h3>Restore a backup</h3>
+                <p>On the destination device, install BonsaiViu and make the backup file available locally or through your file provider.</p>
+                <div class="warning"><strong>Before replacing data:</strong> make a separate backup of the collection already on the destination device. Replacement cannot be undone.</div>
+              </div>
+              <div>
+                <ol>
+                  <li>Open <strong>Home → Settings → Import / Restore</strong> and tap <strong>Choose file</strong>.</li>
+                  <li>Select your full <code>.bonsaibak</code> file or the automatic <code>BonsaiViu_auto-backup.zip</code> file. Review the counts shown by the app.</li>
+                  <li>Choose how to import, wait for the process to finish, and check your trees and photos. Set up backups and notification permissions on the new device.</li>
+                </ol>
+                <div class="restore-choices">
+                  <div class="restore-choice">
+                    <strong>Add</strong>
+                    <p>Adds the backup to existing data. Suitable for an empty installation; importing into an existing collection can create duplicates.</p>
+                  </div>
+                  <div class="restore-choice">
+                    <strong>Replace</strong>
+                    <p>Deletes the current collection before importing. A second confirmation is required.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="backup-extra">
+          <div>
+            <h3>What does a full backup contain?</h3>
+            <p>Your bonsai, pots, photos, care history, reminders, and analysis sheets. Keep the file private: it can contain your photos, notes, and purchase details.</p>
+          </div>
+          <div>
+            <h3>Can I use cloud storage?</h3>
+            <p>Choose a cloud folder only if its Android provider appears in the folder picker and allows writing. Otherwise, save locally and share or sync a copy with your preferred service. Check that the upload actually completes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="shell faq-layout">
+        <div class="section-heading">
+          <p class="eyebrow">Good to know</p>
+          <h2>A few helpful answers.</h2>
+          <p>More time for your trees, less time wondering where everything went.</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Can I restore from a CSV export?</summary>
+            <p>No. The CSV export is a ZIP of spreadsheet files and does not include the photo files. Use a full <code>.bonsaibak</code> backup or the automatic backup ZIP to restore your collection.</p>
+          </details>
+          <details>
+            <summary>How do I move to a new phone?</summary>
+            <p>Create a manual full backup on your old phone, copy it somewhere accessible from the new one, then follow the <a href="#backups">restore steps</a>. Check the restored collection before removing anything from the old phone.</p>
+          </details>
+          <details>
+            <summary>Why didn't a reminder notification arrive?</summary>
+            <p>Check that the reminder is active and that notifications are enabled in both BonsaiViu's settings and Android's app settings. Android 13 and later require notification permission. Battery restrictions and Android scheduling can also delay notifications; reminders are not exact alarms.</p>
+          </details>
+          <details>
+            <summary>Why can't I find a backup in my cloud?</summary>
+            <p>Check the selected folder and its write permission in <strong>Settings → Export</strong>. Not every cloud app exposes writable folders to Android's folder picker. If needed, export or share a manual backup and confirm that your cloud app has uploaded it.</p>
+          </details>
+          <details>
+            <summary>What happens to care for “All trees”?</summary>
+            <p>The selection covers the active trees at the time the entry is created. Trees added later are not automatically included; editing and saving the entry can update its selection.</p>
+          </details>
+          <details>
+            <summary>What happens when I archive a tree?</summary>
+            <p>Trees marked sold, dead, or donated are archived and hidden from the default catalog. Their recurring reminders are deactivated. Use the catalog filters if you want to see archived trees.</p>
+          </details>
+          <details>
+            <summary>Is my collection stored in the cloud?</summary>
+            <p>Your collection is stored locally in the app by default. A backup leaves your device only when you choose a destination or share it; any cloud copy is subject to that provider's storage and privacy practices.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="support-section" id="support">
+      <div class="shell">
+        <div class="support-panel">
+          <div>
+            <p class="eyebrow">Help BonsaiViu grow</p>
+            <h2>Made with care, supported by you.</h2>
+            <p>If BonsaiViu has a place in your bonsai routine, you can support its continued development. Donations are optional and always appreciated.</p>
+          </div>
+          <div class="support-actions">
+            <a class="button button-light" href="https://ko-fi.com/bonsaiviu">
+              <svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
+              Support on Ko-fi
+            </a>
+            <a class="button button-light-outline" href="https://paypal.me/bonsaiviu">Donate with PayPal</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <a class="brand" href="#top">BonsaiViu</a>
+        <p class="footer-copy">A collection journal for bonsai lovers.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="https://play.google.com/store/apps/details?id=com.bonsaiviu">Google Play</a>
+        <a href="https://play.google.com/store/apps/datasafety?id=com.bonsaiviu">Data safety</a>
+        <a href="#backups">Backup guide</a>
+        <a href="#support">Support</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
