@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#006d3b">
+  <meta name="description" content="Découvrez BonsaiViu, le journal Android de votre collection de bonsaïs. Suivez les entretiens, créez des rappels et protégez vos données avec des sauvegardes.">
+  <title>BonsaiViu | Le journal de votre collection de bonsaïs</title>
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-leaf" viewBox="0 0 24 24">
+      <path d="M20 4c-9 0-15 3-15 10a5 5 0 0 0 5 5c7 0 10-6 10-15Z"></path>
+      <path d="M4 20c3-4 6-7 11-10"></path>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12 4 4L19 6"></path>
+    </symbol>
+    <symbol id="icon-tree" viewBox="0 0 24 24">
+      <path d="M12 20v-7m0 4-3-3m3 1 3-3"></path>
+      <path d="M7.5 14a3.5 3.5 0 0 1-.6-6.95A5.2 5.2 0 0 1 17 7a3.5 3.5 0 0 1-.5 7"></path>
+      <path d="M8 20h8"></path>
+    </symbol>
+    <symbol id="icon-pot" viewBox="0 0 24 24">
+      <path d="M4 9h16v3H4zM6 12l1.2 6.2A2 2 0 0 0 9.2 20h5.6a2 2 0 0 0 2-1.8L18 12"></path>
+      <path d="M12 9V4m0 2c-1.5 0-3-.8-3.5-2.5M12 7c1.5 0 3-.8 3.5-2.5"></path>
+    </symbol>
+    <symbol id="icon-photo" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+      <circle cx="8" cy="10" r="1.5"></circle>
+      <path d="m4 17 5-4 3 2 3-3 5 5"></path>
+    </symbol>
+    <symbol id="icon-care" viewBox="0 0 24 24">
+      <path d="M12 3c-2.5 3.5-6 7.3-6 11a6 6 0 0 0 12 0c0-3.7-3.5-7.5-6-11Z"></path>
+      <path d="M9 15a3 3 0 0 0 3 3"></path>
+    </symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24">
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-2 7-2 9h16c0-2-2-2-2-9ZM10 20h4"></path>
+    </symbol>
+    <symbol id="icon-notes" viewBox="0 0 24 24">
+      <rect x="5" y="3" width="14" height="18" rx="2"></rect>
+      <path d="M9 8h6M9 12h6M9 16h4"></path>
+    </symbol>
+    <symbol id="icon-backup" viewBox="0 0 24 24">
+      <path d="M4 5h16v14H4zM8 5v5h8V5M8 19v-5h8v5"></path>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14m-6-6 6 6-6 6"></path>
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M20.5 8.5c0 4-4.1 7-8.5 10.5C7.6 15.5 3.5 12.5 3.5 8.5a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"></path>
+    </symbol>
+    <symbol id="icon-language" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M3.5 12h17M12 3c3 3 4 6 4 9s-1 6-4 9M12 3c-3 3-4 6-4 9s1 6 4 9"></path>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="Accueil BonsaiViu">
+        <svg class="brand-mark" viewBox="0 0 108 108" aria-hidden="true">
+          <rect width="108" height="108" rx="34" fill="#d3eed6"></rect>
+          <path d="M52 30c8 10-6 20-10 30-2 6-2 12 2 16h20c4-4 2-10-2-16-4-10 0-20-6-30Z" fill="#755536"></path>
+          <g fill="#4a8a50">
+            <path d="M34 34c0-10 8-14 16-12 2-6 10-8 16-4 8-2 14 4 14 12 4 2 4 10-2 12H38c-6-2-6-6-4-8Z"></path>
+            <circle cx="44" cy="22" r="7"></circle>
+            <circle cx="57" cy="17" r="8"></circle>
+            <circle cx="70" cy="22" r="7"></circle>
+            <path d="M18 50c0-6 6-8 10-6 2-4 8-4 10 0 4 0 6 4 4 8H20c-2 0-2-2-2-2Zm48 0c0-6 6-8 10-6 2-4 8-4 10 0 4 0 6 4 4 8H68c-2 0-2-2-2-2Z"></path>
+            <circle cx="26" cy="46" r="5"></circle>
+            <circle cx="35" cy="46" r="5"></circle>
+            <circle cx="74" cy="46" r="5"></circle>
+            <circle cx="83" cy="46" r="5"></circle>
+          </g>
+          <path d="M24 76h60l-2 4H26Zm4 4h52l-4 10H32Zm8 10h8v3h-8Zm28 0h8v3h-8Z" fill="#397546"></path>
+        </svg>
+        <span>BonsaiViu</span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#features">Fonctionnalités</a>
+        <a href="#get-started">Bien démarrer</a>
+        <a href="#backups">Sauvegardes</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-support" href="#support">Soutenir</a>
+      </nav>
+      <details class="language-switch">
+        <summary aria-label="Langue : français">
+          <svg class="icon" aria-hidden="true"><use href="#icon-language"></use></svg>
+          <span aria-hidden="true">FR</span>
+        </summary>
+        <nav aria-label="Langues">
+          <ul>
+            <li><a href="../index.html" hreflang="en" lang="en">English</a></li>
+            <li><a href="../fr/index.html" hreflang="fr" lang="fr" aria-current="page">Français</a></li>
+            <li><a href="../zh/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+            <li><a href="../ja/index.html" hreflang="ja" lang="ja">日本語</a></li>
+            <li><a href="../es/index.html" hreflang="es" lang="es">Español</a></li>
+            <li><a href="../ca/index.html" hreflang="ca" lang="ca">Català</a></li>
+            <li><a href="../it/index.html" hreflang="it" lang="it">Italiano</a></li>
+          </ul>
+        </nav>
+      </details>
+      <a class="button header-support" href="#support">Soutenir</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="shell">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Un petit journal pour vos arbres</p>
+            <h1>Cultivez vos arbres. Gardez leur <span>histoire.</span></h1>
+            <p>Découvrez BonsaiViu, l'application Android pour cataloguer vos bonsaïs et vos pots, suivre leurs entretiens et observer leur évolution au fil des saisons.</p>
+            <div class="button-row">
+              <a class="button button-primary" href="https://play.google.com/store/apps/details?id=com.bonsaiviu">
+                Télécharger sur Google Play
+                <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+              </a>
+              <a class="button button-outline" href="#backups">Consulter le guide de sauvegarde</a>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 520 470">
+              <defs>
+                <linearGradient id="foliage" x1="0" x2="0.8" y1="0" y2="1">
+                  <stop offset="0" stop-color="#83b973"></stop>
+                  <stop offset="1" stop-color="#3d7c4c"></stop>
+                </linearGradient>
+                <linearGradient id="trunk" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#a38155"></stop>
+                  <stop offset="1" stop-color="#654b31"></stop>
+                </linearGradient>
+              </defs>
+              <circle cx="260" cy="205" r="162" fill="#cee4c3"></circle>
+              <circle cx="385" cy="90" r="20" fill="#f3e7ae"></circle>
+              <path d="M75 132c18 3 28 13 31 30-17-2-27-12-31-30Zm363 103c-18 3-28 13-31 30 17-2 27-12 31-30Z" fill="#a9d1a2"></path>
+              <ellipse cx="260" cy="391" rx="150" ry="15" fill="#b9d1ae"></ellipse>
+              <path d="M227 344c9-22 34-33 42-58 8-24-9-33-14-55-6-24 13-39 16-58l27 2c-6 23-22 37-15 57 7 19 21 29 16 53-4 25-27 41-31 59Z" fill="url(#trunk)"></path>
+              <path d="M270 252c-28 7-42-10-55-25-10-12-21-13-34-12m108 41c31-5 44-23 53-42 6-12 15-17 28-19M271 205c-20-4-32-14-38-30" fill="none" stroke="#755536" stroke-linecap="round" stroke-width="13"></path>
+              <g fill="url(#foliage)">
+                <path d="M137 177c-1-19 13-32 31-32 5-24 26-38 49-33 10-25 43-34 65-19 19-9 43 2 49 23 23-2 39 15 37 34 21 4 30 18 27 33-3 16-20 25-39 24H174c-23 0-37-11-37-30Z"></path>
+                <path d="M69 238c0-15 11-25 25-26 5-17 20-26 36-22 9-15 29-19 44-10 15-5 31 5 34 19 18-1 29 11 28 25 13 4 19 14 16 24-3 12-15 18-29 18H102c-20 0-33-10-33-28Z"></path>
+                <path d="M314 230c0-14 11-24 25-24 5-17 19-26 35-23 9-15 29-18 43-9 15-4 29 5 33 19 17-1 28 10 27 24 13 4 18 14 15 24-3 11-14 17-29 17H347c-20 0-33-10-33-28Z"></path>
+              </g>
+              <path d="M164 167c8-11 20-16 33-15m154 69c7-8 17-11 27-10M91 232c6-7 14-10 23-9" fill="none" stroke="#b3d89e" stroke-linecap="round" stroke-width="5" opacity=".55"></path>
+              <path d="M145 337h230l-13 47c-2 9-10 15-19 15H177c-9 0-17-6-19-15Z" fill="#5c8c59"></path>
+              <path d="M139 327h242a7 7 0 0 1 7 7v5H132v-5a7 7 0 0 1 7-7Z" fill="#80ae6e"></path>
+              <path d="M178 399h28l-3 9h-22Zm136 0h28l-3 9h-22Z" fill="#49744d"></path>
+            </svg>
+            <div class="hero-art-label">
+              <div class="icon-box">
+                <svg class="icon"><use href="#icon-leaf"></use></svg>
+              </div>
+              <div>
+                <strong>Le soin du détail</strong>
+                <span>Collection, entretiens et souvenirs réunis.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="facts" aria-label="En bref">
+          <span class="fact"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Android 10 ou version ultérieure</span>
+          <span class="fact"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Disponible en 7 langues</span>
+          <span class="fact"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Aucun compte nécessaire</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">Pensée pour chaque saison</p>
+          <h2>Tout pour votre collection, au même endroit.</h2>
+          <p>De la première photo aux années d'entretien, conservez les détails qui rendent chaque arbre unique.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-tree"></use></svg></div>
+            <h3>Une fiche pour chaque arbre</h3>
+            <p>Consignez l'espèce, le style, l'âge, les dimensions, l'origine, les détails d'achat et vos notes. Recherchez dans votre collection et gardez une trace des arbres archivés.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-pot"></use></svg></div>
+            <h3>Une place pour vos pots</h3>
+            <p>Cataloguez vos pots par matériau, forme, couleur et dimensions. Associez un pot disponible à un bonsaï et retrouvez plus facilement les pots libres.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-photo"></use></svg></div>
+            <h3>Observez leur évolution</h3>
+            <p>Ajoutez des photos depuis l'appareil photo, le téléphone ou les photos déjà dans l'application. Organisez les vues, dates et notes, choisissez une photo de profil et explorez la galerie.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-care"></use></svg></div>
+            <h3>Conservez l'historique des entretiens</h3>
+            <p>Notez l'arrosage, la taille, le rempotage, la fertilisation, la ligature, les traitements et plus encore, pour un arbre, une sélection ou toute votre collection.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-bell"></use></svg></div>
+            <h3>N'oubliez pas l'essentiel</h3>
+            <p>Créez des rappels ponctuels ou récurrents en jours, semaines ou mois. Retrouvez sur l'accueil les rappels du jour et des sept prochains jours.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#icon-notes"></use></svg></div>
+            <h3>Suivez leurs progrès</h3>
+            <p>Créez des fiches d'analyse datées pour les mesures, la santé, les racines, vos observations et vos objectifs. Un rappel annuel vous aide à poursuivre ce suivi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section start-section" id="get-started">
+      <div class="shell start-layout">
+        <div class="start-intro">
+          <p class="eyebrow">Bien démarrer</p>
+          <h2>Bienvenue chez vous.</h2>
+          <p>Commencez par un arbre, puis ajoutez autant de détails que vous le souhaitez. Votre collection est stockée sur votre appareil, sans compte à créer.</p>
+          <div class="language-note">
+            <strong>Sept langues, à votre choix.</strong>
+            Anglais, français, catalan, espagnol, italien, japonais et chinois. Vous pourrez changer la langue dans <strong>Réglages → Langue</strong>.
+          </div>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-number">1</span>
+            <div>
+              <h3>Installez l'application et choisissez votre langue</h3>
+              <p><a href="https://play.google.com/store/apps/details?id=com.bonsaiviu">Installez BonsaiViu depuis Google Play</a> sur un appareil Android 10 ou plus récent. Choisissez votre langue au premier lancement.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number">2</span>
+            <div>
+              <h3>Ajoutez un bonsaï ou un pot</h3>
+              <p>Dans <strong>Accueil</strong>, appuyez sur <strong>+</strong>, puis choisissez <strong>Bonsaïs</strong> ou <strong>Pots</strong>. Saisissez les informations souhaitées, ajoutez des photos et enregistrez. Vous pouvez associer un pot disponible à un arbre.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number">3</span>
+            <div>
+              <h3>Notez les entretiens et créez des rappels</h3>
+              <p>Dans <strong>Entretien</strong>, ajoutez une entrée et, si vous le souhaitez, un rappel. Retrouvez vos rappels dans <strong>Plus → Rappels</strong>. Activez les notifications dans l'application et, si Android le demande, dans ses réglages.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number">4</span>
+            <div>
+              <h3>Immortalisez et protégez vos progrès</h3>
+              <p>Explorez <strong>Plus → Galerie</strong> et <strong>Plus → Fiches d'analyse</strong>. Ensuite, <a href="#backups">configurez une sauvegarde</a> pour retrouver votre collection sur un autre appareil.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="backups">
+      <div class="shell">
+        <div class="backup-intro">
+          <div class="section-heading">
+            <p class="eyebrow">Prenez soin de vos données</p>
+            <h2>Une sauvegarde peut tout changer.</h2>
+            <p>Votre collection se trouve sur votre appareil. Conservez une copie séparée avant de changer de téléphone, de désinstaller l'application ou d'effectuer des modifications importantes.</p>
+          </div>
+          <div class="backup-badge"><svg class="icon" aria-hidden="true"><use href="#icon-backup"></use></svg>Photos incluses dans les sauvegardes complètes</div>
+        </div>
+
+        <div class="backup-grid">
+          <article class="guide-card">
+            <p class="card-label"><svg class="icon" aria-hidden="true"><use href="#icon-backup"></use></svg>Configuration recommandée</p>
+            <h3>Configurer les sauvegardes automatiques</h3>
+            <p>Choisissez un dossier accessible en écriture et laissez BonsaiViu actualiser une sauvegarde complète pendant l'utilisation.</p>
+            <ol>
+              <li>Depuis <strong>Accueil</strong>, appuyez sur la roue dentée <strong>Réglages</strong>, puis sur <strong>Exporter</strong>.</li>
+              <li>Appuyez sur <strong>Choisir un dossier…</strong>, sélectionnez un dossier et accordez l'accès lorsqu'Android le demande.</li>
+              <li>Cochez <strong>Automatique à la fermeture</strong> et vérifiez que le dossier choisi est affiché.</li>
+              <li>Après une modification, attendez environ 30 secondes avec l'application ouverte ou quittez-la. Vérifiez que le fichier <code>BonsaiViu_auto-backup.zip</code> a bien été mis à jour dans le dossier.</li>
+            </ol>
+            <div class="note"><strong>Gardez une autre copie :</strong> la sauvegarde automatique remplace le fichier précédent ; elle ne conserve pas d'historique des anciennes versions. Enregistrez aussi des sauvegardes manuelles datées séparément.</div>
+          </article>
+
+          <article class="guide-card">
+            <p class="card-label"><svg class="icon" aria-hidden="true"><use href="#icon-backup"></use></svg>Quand vous en avez besoin</p>
+            <h3>Créer une sauvegarde manuelle</h3>
+            <p>Une sauvegarde complète <code>.bonsaibak</code> est le meilleur choix pour transférer ou restaurer votre collection.</p>
+            <ol>
+              <li>Ouvrez <strong>Accueil → Réglages → Exporter</strong>.</li>
+              <li>Sous <strong>Sauvegarde complète</strong>, appuyez sur <strong>Exporter (.bonsaibak)</strong>.</li>
+              <li>Choisissez une destination et enregistrez le fichier. Attendez le message de confirmation.</li>
+              <li>Vérifiez le fichier, puis conservez une copie ailleurs que sur votre téléphone, par exemple sur un ordinateur ou dans un service cloud de confiance.</li>
+            </ol>
+            <div class="note">Vous pouvez aussi utiliser <strong>Partager la sauvegarde (.bonsaibak)</strong> dans l'écran Exporter pour envoyer une copie via une application de partage disponible.</div>
+          </article>
+
+          <article class="guide-card restore-card">
+            <p class="card-label"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>Transférer ou récupérer votre collection</p>
+            <div class="restore-layout">
+              <div>
+                <h3>Restaurer une sauvegarde</h3>
+                <p>Sur l'appareil de destination, installez BonsaiViu et rendez le fichier de sauvegarde accessible localement ou via votre fournisseur de fichiers.</p>
+                <div class="warning"><strong>Avant de remplacer les données :</strong> faites une sauvegarde séparée de la collection déjà présente sur l'appareil de destination. Le remplacement est irréversible.</div>
+              </div>
+              <div>
+                <ol>
+                  <li>Ouvrez <strong>Accueil → Réglages → Importer / Restaurer</strong> et appuyez sur <strong>Choisir un fichier</strong>.</li>
+                  <li>Sélectionnez votre fichier complet <code>.bonsaibak</code> ou le fichier automatique <code>BonsaiViu_auto-backup.zip</code>. Vérifiez les nombres affichés par l'application.</li>
+                  <li>Choisissez le mode d'import, attendez la fin de l'opération et vérifiez vos arbres et vos photos. Configurez les sauvegardes et les autorisations de notification sur le nouvel appareil.</li>
+                </ol>
+                <div class="restore-choices">
+                  <div class="restore-choice">
+                    <strong>Ajouter</strong>
+                    <p>Ajoute la sauvegarde aux données existantes. Adapté à une installation vide ; l'import dans une collection existante peut créer des doublons.</p>
+                  </div>
+                  <div class="restore-choice">
+                    <strong>Remplacer</strong>
+                    <p>Supprime la collection actuelle avant l'import. Une deuxième confirmation est demandée.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="backup-extra">
+          <div>
+            <h3>Que contient une sauvegarde complète ?</h3>
+            <p>Vos bonsaïs, pots, photos, historiques d'entretien, rappels et fiches d'analyse. Gardez ce fichier privé : il peut contenir vos photos, notes et détails d'achat.</p>
+          </div>
+          <div>
+            <h3>Puis-je utiliser un stockage cloud ?</h3>
+            <p>Connectez-vous à un service comme Google Drive, OneDrive ou Dropbox. Dans <strong>Réglages → Exporter</strong>, choisissez un dossier cloud uniquement si son fournisseur Android apparaît dans le sélecteur et autorise l'écriture. Sinon, utilisez <strong>Partager la sauvegarde (.bonsaibak)</strong> pour envoyer une copie manuelle. Vérifiez que le transfert est bien terminé.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="shell faq-layout">
+        <div class="section-heading">
+          <p class="eyebrow">Bon à savoir</p>
+          <h2>Quelques réponses utiles.</h2>
+          <p>Plus de temps pour vos arbres, moins de temps à chercher vos informations.</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Puis-je restaurer un export CSV ?</summary>
+            <p>Non. L'export CSV est un ZIP de fichiers pour tableur et ne contient pas les fichiers photo. Pour restaurer votre collection, utilisez une sauvegarde complète <code>.bonsaibak</code> ou le ZIP de sauvegarde automatique.</p>
+          </details>
+          <details>
+            <summary>Comment changer de téléphone ?</summary>
+            <p>Créez une sauvegarde complète manuelle sur l'ancien téléphone, copiez-la à un endroit accessible depuis le nouveau, puis suivez les <a href="#backups">étapes de restauration</a>. Vérifiez la collection restaurée avant de supprimer quoi que ce soit de l'ancien téléphone.</p>
+          </details>
+          <details>
+            <summary>Pourquoi une notification de rappel n'est-elle pas arrivée ?</summary>
+            <p>Vérifiez que le rappel est actif et que les notifications sont autorisées dans BonsaiViu et dans les réglages Android de l'application. Android 13 et les versions ultérieures exigent une autorisation de notification. Les restrictions de batterie et la planification Android peuvent aussi retarder les notifications ; les rappels ne sont pas des alarmes exactes.</p>
+          </details>
+          <details>
+            <summary>Pourquoi ne vois-je pas ma sauvegarde dans mon cloud ?</summary>
+            <p>Vérifiez le dossier choisi et son autorisation d'écriture dans <strong>Réglages → Exporter</strong>. Toutes les applications cloud ne proposent pas de dossiers accessibles en écriture dans le sélecteur Android. Au besoin, exportez ou partagez une sauvegarde manuelle et vérifiez que l'application cloud l'a bien envoyée.</p>
+          </details>
+          <details>
+            <summary>Que signifie un entretien pour « Tous les arbres » ?</summary>
+            <p>La sélection couvre les arbres actifs au moment de la création de l'entrée. Les arbres ajoutés plus tard ne sont pas inclus automatiquement ; modifier et enregistrer l'entrée peut actualiser sa sélection.</p>
+          </details>
+          <details>
+            <summary>Que se passe-t-il lorsque j'archive un arbre ?</summary>
+            <p>Les arbres marqués vendus, morts ou donnés sont archivés et masqués dans le catalogue par défaut. Leurs rappels récurrents sont désactivés. Utilisez les filtres du catalogue pour voir les arbres archivés.</p>
+          </details>
+          <details>
+            <summary>Ma collection est-elle stockée dans le cloud ?</summary>
+            <p>Votre collection est stockée localement dans l'application par défaut. L'export, le partage ou le choix d'un dossier cloud peut envoyer une copie ailleurs. Les paramètres de sauvegarde système du téléphone peuvent aussi s'appliquer ; vérifiez les réglages de confidentialité d'Android et de votre fournisseur cloud.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="support-section" id="support">
+      <div class="shell">
+        <div class="support-panel">
+          <div>
+            <p class="eyebrow">Aidez BonsaiViu à grandir</p>
+            <h2>Créée avec soin, soutenue par vous.</h2>
+            <p>Si BonsaiViu vous accompagne dans l'entretien de vos bonsaïs, vous pouvez soutenir son développement. Les dons sont facultatifs et toujours appréciés.</p>
+          </div>
+          <div class="support-actions">
+            <a class="button button-light" href="https://ko-fi.com/bonsaiviu">
+              <svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
+              Soutenir sur Ko-fi
+            </a>
+            <a class="button button-light-outline" href="https://paypal.me/bonsaiviu">Faire un don avec PayPal</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <a class="brand" href="#top">BonsaiViu</a>
+        <p class="footer-copy">Un journal de collection pour les passionnés de bonsaïs.</p>
+      </div>
+      <nav class="footer-links" aria-label="Navigation de pied de page">
+        <a href="https://play.google.com/store/apps/details?id=com.bonsaiviu">Google Play</a>
+        <a href="https://play.google.com/store/apps/datasafety?id=com.bonsaiviu">Sécurité des données</a>
+        <a href="#backups">Guide de sauvegarde</a>
+        <a href="#support">Soutenir</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
